@@ -1,0 +1,45 @@
+# Kazakh translation for squeekboard.
+# Copyright (C) 2026 squeekboard's COPYRIGHT HOLDER
+# This file is distributed under the same license as the squeekboard package.
+# Baurzhan Muftakhidinov <baurthefirst@gmail.com>,  2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: squeekboard main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Phosh/squeekboard/"
+"issues\n"
+"POT-Creation-Date: 2022-11-08 07:49+0000\n"
+"PO-Revision-Date: 2026-03-31 21:10+0500\n"
+"Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
+"Language-Team: Kazakh <Kazakh>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#. translators: This is a emmoji keyboard layout
+#: data/popover.ui:6
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#. translators: This is a terminal keyboard layout
+#: data/popover.ui:12
+msgid "Terminal"
+msgstr "Терминал"
+
+#: data/popover.ui:18
+msgid "Keyboard Settings"
+msgstr "Пернетақта баптаулары"
+
+#: data/sm.puri.Squeekboard.desktop.in.in:2
+msgid "Squeekboard"
+msgstr "Squeekboard"
+
+#: data/sm.puri.Squeekboard.desktop.in.in:3
+msgid "On Screen Keyboard"
+msgstr "Экрандағы пернетақта"
+
+#: data/sm.puri.Squeekboard.desktop.in.in:4
+msgid "An on screen virtual keyboard"
+msgstr "Экрандағы виртуалды пернетақта"
