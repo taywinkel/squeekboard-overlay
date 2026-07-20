@@ -1,43 +1,25 @@
-*squeekboard* - a Wayland on-screen keyboard
+*squeekboard-overlay*
 ========================================
 
-*Squeekboard* is the on-screen-keyboard input-method for Phosh. It is primarily designed for smartphones, tablet-PCs, and other devices with touchscreens.
+*Squeekboard-overlay* is a fork of GNOME's *squeekboard* with the exclusive-zone (auto-squish) behavior disabled, to fix a compatibility bug with CODESYS WebVisu HMI pages in a touchscreen kiosk.
 
-It squeaks because some Rust got inside.
+The original *squeekboard* is located at https://gitlab.gnome.org/World/Phosh/squeekboard
 
 Features
 --------
 
-### Present
+### The Problem
 
-- GTK3
-- Custom keyboard layouts defined in yaml
-- Input purpose dependent keyboard layouts
-- DBus interface to show and hide
-- Use Wayland input method protocol to submit text
-- Use Wayland virtual keyboard protocol
+CODESYS WebVisu, a non-modifiable HTML, has a bug that appears when utilizing an on-screen-keyboard (OSK) that utilizes exclusivity zones. When the keyboard appears, WebVisu scales properly, however when the keyboard hides, WebVisu does not reset, rendering the webpage unusable. 
 
-### TODO
+By removing the exclusivity zones entirely from *squeekboard,* the keyboard becomes a docked overlay. It may cover up the text input, but since this is meant for HMI applications, the text boxes can simply be placed in a readable location during programming. 
 
-- [Port to GTK4 / GTK4-Layer-Shell](https://gitlab.gnome.org/World/Phosh/squeekboard/-/issues/64)
-- [Text prediction/correction](https://gitlab.gnome.org/World/Phosh/squeekboard/-/issues/54)
-- Use preedit
-- Submit actions like "next field" using a future Wayland protocol
-- Pick up DBus interface files from /usr/share
+### What was Modified
 
-Creating layouts
--------------------
-
-If you want to work on layouts, check out the [guide](doc/tutorial.md).
-
-Nightly builds
---------------
-
-For testing the latest commits of the `main`-branch, one can install the nightly builds of Squeekboard.
-For more information about the nightly builds, read the ["Phosh Nightly Package Builds"-blog-post](https://phosh.mobi/posts/phosh-nightly/).
-
-Building
---------
+- layersurface.c
+    - where phosh_layer_surface_set_exclusive_zone is defined, the "zone" parameter is hardcoded to a -1, effectively disabling the exclusivity height, or squish, value. 
+- panel.c
+    - where phosh_layer_surface_set_exclusive_zone gets called inside panel_manager_resize, the height value is hardcoded to -1
 
 ### Dependencies
 
