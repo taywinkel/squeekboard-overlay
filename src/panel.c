@@ -57,11 +57,18 @@ make_widget (struct panel_manager *self)
 
 // Called also from rust
 /// Updates the size
+
+/**
+ * MODIFIED CODE 
+ * in the phosh_layer_surface_set_exclusive_zone, height was replaced by -1
+ * to hard code the exclusivity zone value. see layersurface.c for more details
+ */
+
 void
 panel_manager_resize (struct panel_manager *self, uint32_t height)
 {
     phosh_layer_surface_set_size(self->window, 0, height);
-    phosh_layer_surface_set_exclusive_zone(self->window, height);
+    phosh_layer_surface_set_exclusive_zone(self->window, -1);
     phosh_layer_surface_wl_surface_commit(self->window);
 }
 

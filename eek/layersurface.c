@@ -700,11 +700,22 @@ phosh_layer_surface_set_margins (PhoshLayerSurface *self, int top, int right, in
  *
  * Set exclusive zone of a layer surface.
  */
+
 void
 phosh_layer_surface_set_exclusive_zone (PhoshLayerSurface *self, int zone)
 {
   PhoshLayerSurfacePrivate *priv;
   int old_zone;
+
+  /**
+ * MODIFIED CODE
+ * Added zone = -1; to hardcode the exclusivity value. This effectively modifies 
+ * squeekboard to be an overlay rather than traditionally docked. 
+ * This modification is necessary for html pages such as CODESYS WebVisu
+ * which fails to rescale after squeekboard is hidden.
+ */
+
+  zone = -1;
 
   g_return_if_fail (PHOSH_IS_LAYER_SURFACE (self));
   priv = phosh_layer_surface_get_instance_private (self);
